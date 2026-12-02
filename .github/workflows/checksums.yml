@@ -4,16 +4,25 @@ name: Official checksums
 # checks each against the official checksum in pakgrid/checksums.py. This is
 # the proof that anyone, on any machine, builds exactly the official grid.
 #
-# After a merge to main (push), only Linux and Windows run: the same code has
-# already passed on all three systems in its pull request, and macOS runners
-# are sometimes unavailable for long enough that GitHub cancels the job.
+# The Linux and Windows jobs are required checks on main (the "Protect Main"
+# ruleset), so on a pull request they must always report a result. The
+# workflow therefore runs on every pull request, and the first job decides
+# whether a grid input changed (pakgrid/, pyproject.toml or this file):
+#
+#   - if one did, both databases are built and verified on all three systems;
+#   - if none did, the Linux and Windows jobs pass at once without building,
+#     and macOS is not run (its runners are sometimes unavailable for long
+#     enough that GitHub cancels the job).
+#
+# After a merge to main (push), only Linux and Windows run, and only when a
+# grid input changed: the same code has already passed on all three systems in
+# its pull request.
 
 on:
   push:
     branches: [main]
     paths: ["pakgrid/**", "pyproject.toml", ".github/workflows/checksums.yml"]
   pull_request:
-    paths: ["pakgrid/**", "pyproject.toml", ".github/workflows/checksums.yml"]
   workflow_dispatch:
 
 concurrency:
@@ -24,29 +33,68 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    name: Grid inputs changed?
+    runs-on: ubuntu-latest
+    outputs:
+      grid: ${{ steps.check.outputs.grid }}
+    steps:
+      - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
+        with:
+          fetch-depth: 0
+
+      - name: Compare with the base branch
+        id: check
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "grid=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          changed=$(git diff --name-only "$BASE...$HEAD")
+          echo "$changed"
+          if echo "$changed" | grep -Eq '^(pakgrid/|pyproject\.toml$|\.github/workflows/checksums\.yml$)'; then
+            echo "grid=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "grid=false" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
     name: Build and verify (${{ matrix.os }})
+    needs: changes
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ github.event_name == 'push' && fromJSON('["ubuntu-latest", "windows-latest"]') || fromJSON('["ubuntu-latest", "macos-latest", "windows-latest"]') }}
+        os: ${{ (github.event_name == 'push' || needs.changes.outputs.grid != 'true') && fromJSON('["ubuntu-latest", "windows-latest"]') || fromJSON('["ubuntu-latest", "macos-latest", "windows-latest"]') }}
     steps:
+      - name: Nothing to build
+        if: needs.changes.outputs.grid != 'true'
+        run: echo "No grid input changed in this pull request, so the official databases cannot have changed."
+
       - uses: actions/checkout@v4
+        if: needs.changes.outputs.grid == 'true'
 
       - uses: actions/setup-python@v5
+        if: needs.changes.outputs.grid == 'true'
         with:
           python-version: "3.12"
 
       - name: Install
+        if: needs.changes.outputs.grid == 'true'
         run: python -m pip install -e .
 
       - name: Pakistan edition
+        if: needs.changes.outputs.grid == 'true'
         run: |
           python -m pakgrid build -o pakgrid_v1_pakistan.sqlite --pakistan-only
           python -m pakgrid verify --db pakgrid_v1_pakistan.sqlite
 
       - name: Full edition
+        if: needs.changes.outputs.grid == 'true'
         run: |
           python -m pakgrid build -o pakgrid_v1.sqlite
           python -m pakgrid verify --db pakgrid_v1.sqlite
