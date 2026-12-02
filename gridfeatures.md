@@ -52,7 +52,7 @@ fast and ready to release it is. Pull request numbers are in brackets.
 | Q4 | **Documentation complete** | ✅ | Checked against the code: every public class and method has a docstring and is in project.md; every command and option is in §7.2; the `ids` helpers are described (§4.2); the package layout is current (§6.1) [#28, #33] |
 | Q5 | **Faster area searches** | ✅ | The same answers with less work: a row's cells in a box or circle are found as one run, and search boxes are no larger than needed. Lookups with user roads and access notes ~110 µs (was ~190 µs); `nearest_places` ~0.2 ms in a city (was ~0.6 ms) and ~4 ms anywhere (was ~24 ms); sparse `PointIndex` searches ~6× faster; checked identical to the old code on over 600,000 cases (project.md §12) [#34] |
 | Q6 | **Licence** | ✅ | *Pakgrid Org License 1.0* in [LICENSE](LICENSE) and the package metadata: free non-commercial use, paid commercial licences (30-day evaluation in testing and staging), credit required, the grid never changed, no changes, resale, hosted API or use of the name without permission; ports allowed inside an app if they pass the conformance files; OpenStreetMap-derived databases keep the ODbL's terms |
-| Q7 | **v0.1.0 release** | ⬜ | Tag the first release, with the databases attached, once the licence is final (project.md §15) |
+| Q7 | **v0.1.0 release** | ✅ | Tagged `v0.1.0` with the wheel, the source package and both databases (full and Pakistan editions) attached, each verified against the official checksums; the process is in `docs/releasing.md` [#43] |
 
 ## Proposed
 
