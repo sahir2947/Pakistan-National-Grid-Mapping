@@ -304,3 +304,11 @@ the package ships `py.typed`).
 **Contributing:** bug reports and suggestions are welcome as issues. Code
 changes are by the owner's permission only; see [CONTRIBUTING.md](CONTRIBUTING.md).
 Report security problems privately ([SECURITY.md](SECURITY.md)).
+
+**Licence:** *Pakgrid Org License 1.0* ([LICENSE](LICENSE)), © 2026 Ali Hassan.
+It is not an open-source licence: free for non-commercial use; commercial use needs
+a paid licence (a 30-day evaluation in testing and staging is allowed); apps must
+show `Location grid: Pakgrid © Ali Hassan`; the grid must never be changed, and
+changes, resale, a hosted API or use of the name need permission. The border and
+place data keep their own licences (ODbL, CC BY-IGO 3.0), listed in the LICENSE.
+Commercial licences and permissions: sahir2947@gmail.com.

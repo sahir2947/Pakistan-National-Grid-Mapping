@@ -5,8 +5,8 @@
 | **Status** | v0.1 library implemented (Python package `pakgrid`, see the README); scope will be refined as the project develops |
 | **Grid version** | v1 (proposed, not yet frozen) |
 | **Users** | Any app that needs it, using pakgrid as a standalone library; delivery logistics apps such as Dukandaari first |
-| **Licence** | *Pakgrid Org License 1.0* (the owner's own licence, under legal review; all rights reserved until it is published) — see §16 |
-| **Last updated** | 2026-11-16 |
+| **Licence** | *Pakgrid Org License 1.0* ([LICENSE](LICENSE)), © 2026 Ali Hassan — see §16 |
+| **Last updated** | 2026-12-02 |
 
 ![How a grid code is built: quadrants, rows and columns, sub-cells, and bit packing, worked through for central Lahore](docs/grid_schematic.png)
 
@@ -2155,7 +2155,7 @@ PostgreSQL with `PAKGRID_TEST_POSTGRES=host:port`.
 | **Documentation** ✅ | Every feature documented: this file, the feature table in the README, [docs/django.md](docs/django.md), [viewer/README.md](viewer/README.md) and [conformance/](conformance/); every public class and method has a docstring |
 | **Code quality** ✅ | Type hints on every function with `py.typed` and `mypy`, the `ruff` linter, `CONTRIBUTING.md`, `SECURITY.md`, issue forms and a pull request checklist (§14) |
 | **Performance** ✅ | Area searches, nearest lookup and street lookups made faster with the same answers (§12) |
-| **Licence** 🚧 | *Pakgrid Org License 1.0*, with the owner's lawyer for review (§16) |
+| **Licence** ✅ | *Pakgrid Org License 1.0* published in [LICENSE](LICENSE) and in the package metadata (§16) |
 | **v0.1.0 release** | First tagged GitHub release, with the databases attached |
 | **Pilot** | A first app (for example Dukandaari) uses pakgrid in one city, such as Lahore or Karachi, for addresses, batching and rider navigation. The app's own developers integrate it in their code; pakgrid stays a standalone library, and is not changed for any one app |
 | **v1.0 — Public release** | Frozen grid v1, published database (full and Pakistan editions), documentation |
@@ -2176,7 +2176,7 @@ to use them in their application.
 |---|---|
 | Final outer boundaries | **Decided:** east edge moved from 77.0° E to 78.0° E so all of Baltistan (up to the Karakoram Pass, ~77.8° E) is inside; other edges confirmed. Fixed from here on, because changing them changes every ID |
 | Boundary dataset for the border flags | **Decided:** geoBoundaries `PAK-ADM0` (OpenStreetMap, ODbL): administered territory including AJK and Gilgit-Baltistan, coastline as the edge (§5.6) |
-| Licence | **Chosen:** the owner's own *Pakgrid Org License 1.0*, not an open-source licence: free non-commercial use, commercial use by paid licence, credit required, the grid never changed, and no changes, resale, hosted API or use of the name without the owner's permission. A draft is with the owner's lawyer; until a `LICENSE` file is published, all rights are reserved |
+| Licence | **Chosen:** the owner's own *Pakgrid Org License 1.0*, not an open-source licence: free non-commercial use, commercial use by paid licence, credit required, the grid never changed, and no changes, resale, hosted API or use of the name without the owner's permission. **Published** in [LICENSE](LICENSE) (licensor Ali Hassan): Pakistani law; a 30-day commercial evaluation in testing and staging; ports allowed inside an app if they pass the conformance files; a breach not fixed within 14 days ends the licence; OpenStreetMap-derived databases stay under the ODbL's own terms |
 | Readable code format | **Implemented:** `QQ-RRRR-CCCC-SS`, plus an optional offset `W23 S18` (the grid address, §4.4) |
 | Package and project name | `pakgrid` (working name) |
 | Accuracy threshold for accepting a pin | ~50 m |
