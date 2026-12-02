@@ -4,7 +4,9 @@ How a pakgrid release goes from a merged `main` to a published GitHub release.
 Only the owner publishes releases; a workflow then builds, verifies and
 attaches the files. `main` is protected: every change, including
 the changelog entry for a release, reaches it through a pull request that passes
-the required checks.
+the required checks. No approving review is required while the owner is the
+only maintainer; that accepted risk, and when it changes, is recorded in
+[CONTRIBUTING.md](../CONTRIBUTING.md#how-changes-reach-main).
 
 ## Version numbers
 

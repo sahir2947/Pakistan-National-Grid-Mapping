@@ -21,7 +21,17 @@ only when that format changes, and each change will be listed here.
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+- *Official checksums* runs on every pull request and always reports a result,
+  so its Linux and Windows jobs can be required checks on `main`: a first job
+  checks whether a grid input changed (`pakgrid/`, `pyproject.toml` or the
+  workflow), and builds and verifies both databases only if one did (on Linux,
+  macOS and Windows); otherwise the Linux and Windows jobs pass at once and
+  macOS is not run (repository inspection G-01). [#46]
+- `CONTRIBUTING.md` says how changes reach `main`: the ruleset, the required
+  checks, and no required approval as a recorded, accepted risk while the
+  owner is the only maintainer, with when it becomes one approval
+  (repository inspection G-02). [#46]
 
 ## [0.1.0] — 2026-12-02
 

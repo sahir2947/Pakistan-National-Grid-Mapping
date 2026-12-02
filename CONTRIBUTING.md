@@ -38,6 +38,30 @@ do and why the library does not do it today. pakgrid is a **standalone
 library**: features must be useful to any app that uses it, not built around
 one app's own code.
 
+## How changes reach `main`
+
+`main` is protected by the **Protect Main** repository ruleset, with no
+exceptions, not even for the owner:
+
+- every change arrives through a pull request; nobody pushes to `main`
+  directly, force-pushes or deletes it;
+- the pull request merges only when the required checks pass on a branch that
+  is up to date with `main`: the *Tests* jobs (Python 3.10–3.14 on Linux,
+  3.13 on macOS and Windows, *Django on PostgreSQL, with ffmpeg and Celery*,
+  and *Installed package*) and the *Official checksums* jobs on Linux and
+  Windows, which build and verify both databases whenever a grid input
+  changed;
+- **no approving review is required. This is a recorded, accepted risk**: the
+  owner is the only maintainer and GitHub does not let an author approve their
+  own pull request, so a required approval would block every change. The
+  checks are the gate, and only the owner merges.
+
+The owner will require **one approving review**, and dismiss approvals when new
+commits are pushed, as soon as anyone other than the owner can open pull
+requests that the owner does not personally review and merge: a second
+maintainer, an outside contributor, or an agent working without the owner's
+review.
+
 ## Making a change (with permission)
 
 If the owner has agreed to a change, this is how to make it. The owner will

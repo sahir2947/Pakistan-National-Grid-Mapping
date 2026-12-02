@@ -1271,3 +1271,40 @@ a public lookup or geocoding API is not.
 
 The other eight checklist lines are Dukaandaari-side work and are unchanged.
 
+
+## Reply to the repository inspection — G-01 and G-02 (2 December 2026)
+
+The owner asked for G-01 and G-02 to be closed. G-03, the commercial licence
+for Dukaandaari, is the owner's paperwork and is not part of this change.
+
+### G-01: *Official checksums* can now be a required check
+
+`checksums.yml` no longer filters pull requests by path. A first job,
+*Grid inputs changed?*, diffs the pull request against its base and reports
+whether `pakgrid/`, `pyproject.toml` or the workflow itself changed. The
+*Build and verify* jobs then always run and always report a result:
+
+- **a grid input changed:** both databases are built and verified against the
+  official checksums on Linux, macOS and Windows, as before;
+- **nothing grid-related changed:** the Linux and Windows jobs pass in seconds
+  with a step that says why, and macOS is left out, since its runners are
+  sometimes unavailable for long enough that GitHub cancels the job.
+
+Pushes to `main` keep their path filter and still build on Linux and Windows.
+If the first job itself fails, the build jobs never start, the required checks
+never report, and the pull request stays blocked: it fails closed.
+
+**Remaining step for the owner, after merging:** add *Build and verify
+(ubuntu-latest)* and *Build and verify (windows-latest)* to the required
+checks of the **Protect Main** ruleset. GitHub offers a check in that list only
+once it has run, which this pull request does.
+
+### G-02: no required approval is now a recorded decision
+
+`CONTRIBUTING.md` has a section, *How changes reach `main`*, that states the
+ruleset and its required checks, records **no approving review** as an
+accepted risk while the owner is the only maintainer (GitHub does not let an
+author approve their own pull request), and commits to **one approval with
+stale-approval dismissal** once anyone other than the owner can open pull
+requests the owner does not personally review and merge. `docs/releasing.md`
+points to it.
