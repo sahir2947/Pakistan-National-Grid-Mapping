@@ -1,0 +1,222 @@
+Pakgrid Org License 1.0
+
+Copyright (c) 2026 [LICENSOR'S LEGAL NAME]. All rights reserved except as
+granted below.
+
+DRAFT FOR THE OWNER'S APPROVAL AND LEGAL REVIEW. NOT YET IN FORCE.
+
+This licence is not an open-source licence. It lets anyone use Pakgrid free of
+charge for non-commercial purposes, and lets businesses use it under a paid
+commercial licence, on condition that Pakgrid is credited and the grid is never
+changed.
+
+-------------------------------------------------------------------------------
+1. Definitions
+-------------------------------------------------------------------------------
+
+"Licensor" means [LICENSOR'S LEGAL NAME], the owner of Pakgrid.
+
+"Pakgrid" or "the Software" means everything in this repository and in any
+package or release the Licensor publishes from it, including the source code,
+the map viewer, the documentation, the conformance files, and the grid
+databases the Software builds, except the Third-Party Material in section 8.
+
+"The Grid" means the Pakgrid grid as specified in the Software: its outer
+rectangle and quadrants, its rows, columns, cells and sub-cells, their
+boundaries and centroids, their numeric IDs, readable codes and grid
+addresses, and the rules that compute them (grid version 1).
+
+"You" means the person or organisation using the Software under this licence.
+
+"Your Application" means software, a service or a product that You build or
+run which uses the Software.
+
+"Non-Commercial Use" means use that is not primarily intended for, or directed
+towards, commercial advantage or monetary compensation, such as personal use,
+study, teaching, academic research, and use by a registered charity or a
+public body for its non-commercial work.
+
+"Commercial Use" means any other use, including use by or for a business, use
+in a product or service that is sold, licensed or supported by advertising,
+and use to deliver paid services such as deliveries, logistics or marketplace
+transactions.
+
+"Port" means a re-implementation of part of the Software's rules in another
+programming language (for example Dart or Kotlin) inside Your Application.
+
+-------------------------------------------------------------------------------
+2. Non-commercial licence
+-------------------------------------------------------------------------------
+
+Subject to this licence, the Licensor grants You a free, non-exclusive,
+worldwide, non-transferable licence, for Non-Commercial Use only, to:
+
+  (a) download, install, run and study the Software;
+  (b) use it in Your Application, and store the Grid's IDs, codes and
+      addresses in Your own data;
+  (c) build grid databases with it, and use them in Your Application; and
+  (d) share exact, unmodified copies of the Software, including this licence
+      and every notice in it, free of charge.
+
+-------------------------------------------------------------------------------
+3. Commercial licence
+-------------------------------------------------------------------------------
+
+Commercial Use needs a separate written commercial licence from the Licensor,
+which may require payment and its own terms. Ask at [CONTACT EMAIL].
+
+You may evaluate the Software for Commercial Use without a commercial licence
+for up to 30 days from first use, in testing and staging only, with no real
+customers, real users or real deliveries.
+
+Where a commercial licence and this licence differ, the commercial licence
+applies.
+
+-------------------------------------------------------------------------------
+4. Credit
+-------------------------------------------------------------------------------
+
+Wherever Your Application shows Pakgrid codes, addresses, places or maps, or
+in its "about" or credits screen, You must show:
+
+    Location grid: Pakgrid (c) [LICENSOR'S LEGAL NAME]
+
+together with the attributions in section 8 that apply to what You use. You
+must keep every copyright, licence and attribution notice in the Software.
+
+-------------------------------------------------------------------------------
+5. The Grid must not be changed
+-------------------------------------------------------------------------------
+
+The Grid is a shared national reference, and it is only useful if every copy
+of it agrees. You must not:
+
+  (a) change the Grid, or publish or use under the Pakgrid name, or as Pakgrid
+      codes, IDs or addresses, any grid, codes, IDs or addresses that are not
+      produced by the unmodified Grid rules; or
+  (b) change the Software, or publish changed copies or derivative works of
+      it, except as allowed in this section.
+
+You may:
+
+  (c) write Your own code that calls the Software, and Your own data that
+      stores its results, which are not changes to the Software;
+  (d) make Ports, for use inside Your Application only, provided that each
+      Port passes the relevant conformance files published with the Software
+      (for example conformance/navigation.json and walkthrough.json) and is
+      not distributed or offered on its own; and
+  (e) change the configuration files the Software documents for that purpose
+      (for example viewer/tiles.js).
+
+Any other change needs the Licensor's written permission.
+
+-------------------------------------------------------------------------------
+6. Other restrictions
+-------------------------------------------------------------------------------
+
+Without the Licensor's written permission, You must not:
+
+  (a) sell, rent, lease, sublicense or otherwise charge for the Software
+      itself, alone or as the main value of something else;
+  (b) offer the Software's functions to others as a hosted service or API,
+      such as a public lookup, address or geocoding service; using the
+      Software inside Your Application for Your Application's own users is
+      allowed;
+  (c) use the names "Pakgrid", "Pakistan National Grid" or any confusingly
+      similar name or logo for Your own products, or in a way that suggests
+      the Licensor endorses You, except to give the credit in section 4; or
+  (d) remove or obscure any notice in the Software.
+
+-------------------------------------------------------------------------------
+7. Your data
+-------------------------------------------------------------------------------
+
+Data You create with the Software, such as user places, roads, zones, blocks
+and walkthroughs, belongs to You (or to whoever You agree with), subject to
+any rights of others in it. The Grid's IDs, codes and addresses stored in Your
+records may be kept after this licence ends, but must not then be used to
+continue using the Software.
+
+The Software holds no personal data. You alone are responsible for any
+personal data You process with it, including identity numbers, locations,
+photos and videos, under the laws that apply to You.
+
+-------------------------------------------------------------------------------
+8. Third-Party Material
+-------------------------------------------------------------------------------
+
+Some material in or used by the Software belongs to others and is licensed by
+them, not by the Licensor. Their licences apply to that material, and nothing
+in this licence limits any right their licences give You. In particular:
+
+  (a) Pakistan border (pakgrid/data/geoBoundaries-PAK-ADM0.geojson.gz):
+      (c) OpenStreetMap contributors, via geoBoundaries, under the Open Data
+      Commons Open Database License 1.0 (ODbL).
+  (b) Localities in the places layer (pakgrid/data/places-v2.json.gz):
+      (c) OpenStreetMap contributors, via the Humanitarian OpenStreetMap Team,
+      under the ODbL.
+  (c) Provinces, districts and tehsils in the places layer: UN OCHA, under
+      Creative Commons Attribution 3.0 IGO (CC BY-IGO 3.0).
+  (d) Leaflet (viewer/vendor/leaflet): (c) Volodymyr Agafonkin and
+      contributors, BSD 2-Clause licence (viewer/vendor/leaflet/LICENSE).
+  (e) Map tiles shown by the viewer come from the provider set in
+      viewer/tiles.js, under that provider's terms.
+
+Grid databases that contain the border flags or the places layer are derived
+from ODbL data. If You share such a database publicly, or a changed version of
+it, the ODbL requires You to credit the sources above and to offer the
+database, or the changed version, under the ODbL. Those obligations prevail
+over sections 2, 5 and 6 to the extent they conflict.
+
+Sources and checksums are recorded in pakgrid/data/BOUNDARY_SOURCE.md and
+pakgrid/data/PLACES_SOURCE.md.
+
+-------------------------------------------------------------------------------
+9. Contributions
+-------------------------------------------------------------------------------
+
+Changes to the Software are made only with the Licensor's written permission
+(see CONTRIBUTING.md). By sending the Licensor a contribution, You grant the
+Licensor a perpetual, worldwide, royalty-free, irrevocable licence to use,
+change, sublicense and distribute it as part of the Software, under this or
+any other licence.
+
+-------------------------------------------------------------------------------
+10. Termination
+-------------------------------------------------------------------------------
+
+This licence ends automatically if You break it. If You stop the breach within
+14 days of first learning of it, or of the Licensor's notice, whichever is
+earlier, Your licence is restored, unless the Licensor has told You in writing
+that it is ended for good. When this licence ends You must stop using and
+sharing the Software, subject to section 7. Sections 7, 8, 11 and 12 survive.
+
+-------------------------------------------------------------------------------
+11. No warranty and limitation of liability
+-------------------------------------------------------------------------------
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, ACCURACY AND NON-INFRINGEMENT. Locations, borders, place names,
+directions and navigation may be wrong or out of date. The Software is not
+designed for emergency services, life-safety or legally binding boundary
+determination, and must not be relied on for them.
+
+TO THE EXTENT THE LAW ALLOWS, THE LICENSOR IS NOT LIABLE FOR ANY CLAIM, LOSS
+OR DAMAGE, DIRECT OR INDIRECT, ARISING FROM THE SOFTWARE OR ITS USE.
+
+-------------------------------------------------------------------------------
+12. General
+-------------------------------------------------------------------------------
+
+This licence is governed by the laws of the Islamic Republic of Pakistan,
+and the courts of Pakistan of competent jurisdiction have exclusive
+jurisdiction over any dispute about it. If any part of it is unenforceable, the rest still applies. Rights not
+expressly granted are reserved by the Licensor. Failing to enforce a term is
+not a waiver of it.
+
+The Licensor may publish later versions of this licence. Each release of the
+Software stays under the licence version it was published with, unless You
+choose a later version.
+
+Permissions, commercial licences and questions: [CONTACT EMAIL].
