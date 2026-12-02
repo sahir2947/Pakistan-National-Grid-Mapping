@@ -1153,3 +1153,121 @@ PakGrid can be assessed at approximately **98–99% ready for Dukaandaari** when
 
 At that point, remaining risk should consist of normal monitored production risk rather than known missing controls or unresolved review findings.
 
+---
+
+## Claude repository inspection — 2 December 2026
+
+A read-only inspection of the repository after the `v0.1.0` release, against
+the release-governance items above (§5 and §6 of the readiness work, and the
+first two checklist lines). Read through the GitHub API; no setting was
+changed. Inspected at `ec00970` (`main`, the merge of #44), which is the
+commit tagged `v0.1.0`.
+
+### What is now in place
+
+- **Licence and metadata (§6, checklist line 1): done.** `LICENSE` is the
+  *Pakgrid Org License 1.0* (#42). `pyproject.toml` declares
+  `license = "LicenseRef-Pakgrid-Org-1.0"` and ships `LICENSE`,
+  `BOUNDARY_SOURCE.md` and `PLACES_SOURCE.md` as licence files, so the
+  data notices travel with the wheel and source package. Section 8 of the
+  licence credits the OpenStreetMap/geoBoundaries, HOT, UN OCHA and Leaflet
+  material and states the ODbL obligations for shared databases.
+- **Release process with retained evidence (§5): done.** `docs/releasing.md`
+  (#43) and the **Release files** workflow (#44). Release `v0.1.0` run
+  `46976089823` **succeeded**: it built from the tag, required `pakgrid
+  verify` to match the official checksums, and attached the wheel
+  (4,387,066 bytes), the source package (4,445,113), the full database
+  (837,427,200), the Pakistan edition (327,331,840) and `SHA256SUMS`:
+
+  ```
+  ac0f5acbaf754fb029707d666f24a71ad9654d744821778d9a5b74a3c7754f62  pakgrid_v1.sqlite
+  0ec75cfe8aaf3681849e8b326e44017882c8f1ffd7156696578bf133159dd2b6  pakgrid_v1_pakistan.sqlite
+  9bc3c92c046d9b4334616060758c9ad78309aa6451dbc006d48ef8d00cd0ae04  pakgrid-0.1.0-py3-none-any.whl
+  0556167f2e1df3f021ce0869e51d5650b34da5e6e2329af5d05f206bec248ac2  pakgrid-0.1.0.tar.gz
+  ```
+
+- **Protected `main` (§5, checklist line 2): done, as a repository ruleset.**
+  The classic branch-protection endpoint answers *"Branch not protected"*;
+  the protection is the ruleset **Protect Main** (active since
+  2026-12-02 20:30 UTC), targeting the default branch with **no bypass
+  actors**. It blocks deletion and force-pushes, requires a pull request, and
+  requires nine checks under the strict (up-to-date branch) policy:
+  Python 3.10, 3.11, 3.12, 3.13, 3.14, 3.13 (macos-latest), 3.13
+  (windows-latest), *Django on PostgreSQL, with ffmpeg and Celery* and
+  *Installed package*.
+- **Ruff, mypy and Node conformance are enforced.** They are steps inside the
+  required Python jobs in `tests.yml` (Ruff 0.17.5, mypy 2.4.1, Node 20 with
+  `PAKGRID_REQUIRE=node`), so they need no separate required check.
+- **CI since the 17 November verification is green:** every *Tests* and
+  *Official checksums* run from #41 to #44, on pull requests and on `main`.
+
+### Gaps found
+
+#### G-01 — P3 Low: *Official checksums* is not a required check
+
+The ruleset does not require the `checksums.yml` jobs, so a pull request that
+changes how the grid is built could merge into `main` with a failing
+checksum. It **cannot simply be added** to the required list: the workflow is
+path-filtered (`pakgrid/**`, `pyproject.toml`, its own file), and a required
+check that never starts leaves every docs-only or test-only pull request
+waiting forever.
+
+Mitigation already present: the release workflow re-runs `pakgrid verify`
+against the official checksums, so a wrong grid **cannot be published as a
+release**. The exposure is a broken `main`, not a broken release.
+
+**Recommendation:** drop the `paths:` filter from the `pull_request` trigger
+and instead decide inside the workflow (for example a first job that compares
+the changed paths and ends successfully when no grid input changed), so the
+job always reports a result; then add *Build and verify (ubuntu-latest)* and
+*(windows-latest)* to the ruleset. Keep `push` to `main` path-filtered if the
+build time matters there.
+
+#### G-02 — P3 Low (accepted for a single owner): no approving review is required
+
+The pull-request rule requires **0** approvals, so CI is the only gate and a
+change merges on its author's click once the checks pass. §5 asked for
+reviewed pull requests. For a repository with one owner this is a reasonable
+choice, but it should be a recorded one rather than a default.
+
+**Recommendation:** record it in `docs/releasing.md` or `CONTRIBUTING.md` as
+an accepted risk, and raise it to one approval (with stale-review dismissal)
+as soon as anyone other than the owner, or an agent acting for the owner, can
+open pull requests that the owner does not personally merge.
+
+#### G-03 — Release gate for Dukaandaari: the commercial licence is not yet recorded
+
+Dukaandaari is *Commercial Use* under section 1 of the licence (it names
+deliveries, logistics and marketplace transactions). Section 3 therefore
+requires a **separate written commercial licence**, and the last bullet of §6
+above asks for Dukaandaari's approval to be recorded. Neither exists yet.
+The licensor and Dukaandaari's owner are the same person, so this is
+paperwork rather than a negotiation, but it should exist before any
+Dukaandaari production use, and before a partner, investor or buyer asks.
+
+Two terms matter for timing:
+
+- **The 30-day evaluation** (section 3) starts at the first commercial use:
+  testing and staging only, with no real users or deliveries. Dukaandaari
+  work on a Pakgrid-based service should either start under the written
+  licence or note the evaluation start date.
+- **The credit** (section 4) — *"Location grid: Pakgrid © Ali Hassan"* plus
+  the section 8 attributions that apply — is needed wherever Dukaandaari
+  shows Pakgrid codes, addresses, places or maps, or on its about/credits
+  screen. A purely internal use (for example a server-side lookup of nearby
+  riders) shows none of these, but the about-screen credit still applies.
+
+Section 6(b) is compatible with that internal use: running Pakgrid inside
+Dukaandaari for Dukaandaari's own users is allowed; offering it to others as
+a public lookup or geocoding API is not.
+
+### Checklist status after this inspection
+
+- [x] Lawyer-approved licence and package metadata are published. *(The
+      licence text is published; whether it was reviewed by a lawyer is not
+      visible from the repository.)*
+- [x] Required GitHub checks and protected-branch rules are enabled. *(With
+      G-01 and G-02 open as low-severity refinements.)*
+
+The other eight checklist lines are Dukaandaari-side work and are unchanged.
+
