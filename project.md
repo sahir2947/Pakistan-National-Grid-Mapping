@@ -2156,7 +2156,7 @@ PostgreSQL with `PAKGRID_TEST_POSTGRES=host:port`.
 | **Code quality** ✅ | Type hints on every function with `py.typed` and `mypy`, the `ruff` linter, `CONTRIBUTING.md`, `SECURITY.md`, issue forms and a pull request checklist (§14) |
 | **Performance** ✅ | Area searches, nearest lookup and street lookups made faster with the same answers (§12) |
 | **Licence** ✅ | *Pakgrid Org License 1.0* published in [LICENSE](LICENSE) and in the package metadata (§16) |
-| **v0.1.0 release** | First tagged GitHub release, with the databases attached |
+| **v0.1.0 release** ✅ | First tagged GitHub release (`v0.1.0`), with the wheel, the source package and both databases attached; how to make a release: [docs/releasing.md](docs/releasing.md) |
 | **Pilot** | A first app (for example Dukandaari) uses pakgrid in one city, such as Lahore or Karachi, for addresses, batching and rider navigation. The app's own developers integrate it in their code; pakgrid stays a standalone library, and is not changed for any one app |
 | **v1.0 — Public release** | Frozen grid v1, published database (full and Pakistan editions), documentation |
 | **Later** | Hosted HTTP API (§7.4) if wanted, map website, road routing |

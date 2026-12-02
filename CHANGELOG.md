@@ -19,10 +19,20 @@ only when that format changes, and each change will be listed here.
 | Walkthrough data | 1 | `pakgrid/walkthrough.py` |
 | Conformance files | 1 | `pakgrid/conformance.py` |
 
-## [Unreleased] — 0.1.0
+## [Unreleased]
 
-Not yet released or tagged. Everything below is on `main` and will be the
-first release. Pull request numbers are in brackets.
+Nothing yet.
+
+## [0.1.0] — 2026-12-02
+
+The first release, tagged `v0.1.0`, under the *Pakgrid Org License 1.0*. The
+GitHub release carries the wheel, the source package, and both grid databases
+(full and Pakistan editions, grid v1, places version 2) with their official
+checksums. Pull request numbers are in brackets.
+
+### Release
+- The release process, from a merged `main` to a published GitHub release with
+  verified databases: `docs/releasing.md`. [#43]
 
 ### Added
 
@@ -248,4 +258,5 @@ first release. Pull request numbers are in brackets.
 - The walkthrough Django app's "sync" job takes photos straight from the
   uploaded file, and stores the video only if taking the photos fails. [#26]
 
-[Unreleased]: https://github.com/sahir2947/Pakistan-National-Grid-Mapping/commits/main
+[Unreleased]: https://github.com/sahir2947/Pakistan-National-Grid-Mapping/compare/v0.1.0...main
+[0.1.0]: https://github.com/sahir2947/Pakistan-National-Grid-Mapping/releases/tag/v0.1.0
