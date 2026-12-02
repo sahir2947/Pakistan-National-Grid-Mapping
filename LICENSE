@@ -1,7 +1,6 @@
 Pakgrid Org License 1.0
 
-Copyright (c) 2026 [LICENSOR'S LEGAL NAME]. All rights reserved except as
-granted below.
+Copyright © 2026 Ali Hassan. All rights reserved except as granted below.
 
 DRAFT FOR THE OWNER'S APPROVAL AND LEGAL REVIEW. NOT YET IN FORCE.
 
@@ -14,7 +13,7 @@ changed.
 1. Definitions
 -------------------------------------------------------------------------------
 
-"Licensor" means [LICENSOR'S LEGAL NAME], the owner of Pakgrid.
+"Licensor" means Ali Hassan, the owner of Pakgrid.
 
 "Pakgrid" or "the Software" means everything in this repository and in any
 package or release the Licensor publishes from it, including the source code,
@@ -63,11 +62,13 @@ worldwide, non-transferable licence, for Non-Commercial Use only, to:
 -------------------------------------------------------------------------------
 
 Commercial Use needs a separate written commercial licence from the Licensor,
-which may require payment and its own terms. Ask at [CONTACT EMAIL].
+which may require payment and its own terms. Ask at sahir2947@gmail.com.
 
-You may evaluate the Software for Commercial Use without a commercial licence
-for up to 30 days from first use, in testing and staging only, with no real
-customers, real users or real deliveries.
+Evaluation: You may use the Software for Commercial Use without a commercial
+licence, on the other terms of this licence, for up to 30 days from Your first
+Commercial Use of it, in testing and staging only, with no real customers, real
+users or real deliveries. After those 30 days, or as soon as real customers,
+users or deliveries are involved, You need a commercial licence.
 
 Where a commercial licence and this licence differ, the commercial licence
 applies.
@@ -79,7 +80,7 @@ applies.
 Wherever Your Application shows Pakgrid codes, addresses, places or maps, or
 in its "about" or credits screen, You must show:
 
-    Location grid: Pakgrid (c) [LICENSOR'S LEGAL NAME]
+    Location grid: Pakgrid © Ali Hassan
 
 together with the attributions in section 8 that apply to what You use. You
 must keep every copyright, licence and attribution notice in the Software.
@@ -103,8 +104,8 @@ You may:
       stores its results, which are not changes to the Software;
   (d) make Ports, for use inside Your Application only, provided that each
       Port passes the relevant conformance files published with the Software
-      (for example conformance/navigation.json and walkthrough.json) and is
-      not distributed or offered on its own; and
+      (for example conformance/navigation.json and conformance/walkthrough.json)
+      and is not distributed or offered on its own; and
   (e) change the configuration files the Software documents for that purpose
       (for example viewer/tiles.js).
 
@@ -150,14 +151,14 @@ them, not by the Licensor. Their licences apply to that material, and nothing
 in this licence limits any right their licences give You. In particular:
 
   (a) Pakistan border (pakgrid/data/geoBoundaries-PAK-ADM0.geojson.gz):
-      (c) OpenStreetMap contributors, via geoBoundaries, under the Open Data
+      © OpenStreetMap contributors, via geoBoundaries, under the Open Data
       Commons Open Database License 1.0 (ODbL).
   (b) Localities in the places layer (pakgrid/data/places-v2.json.gz):
-      (c) OpenStreetMap contributors, via the Humanitarian OpenStreetMap Team,
+      © OpenStreetMap contributors, via the Humanitarian OpenStreetMap Team,
       under the ODbL.
   (c) Provinces, districts and tehsils in the places layer: UN OCHA, under
       Creative Commons Attribution 3.0 IGO (CC BY-IGO 3.0).
-  (d) Leaflet (viewer/vendor/leaflet): (c) Volodymyr Agafonkin and
+  (d) Leaflet (viewer/vendor/leaflet): © Volodymyr Agafonkin and
       contributors, BSD 2-Clause licence (viewer/vendor/leaflet/LICENSE).
   (e) Map tiles shown by the viewer come from the provider set in
       viewer/tiles.js, under that provider's terms.
@@ -189,7 +190,7 @@ This licence ends automatically if You break it. If You stop the breach within
 14 days of first learning of it, or of the Licensor's notice, whichever is
 earlier, Your licence is restored, unless the Licensor has told You in writing
 that it is ended for good. When this licence ends You must stop using and
-sharing the Software, subject to section 7. Sections 7, 8, 11 and 12 survive.
+sharing the Software, subject to section 7. Sections 7, 8, 9, 11 and 12 survive.
 
 -------------------------------------------------------------------------------
 11. No warranty and limitation of liability
@@ -209,14 +210,14 @@ OR DAMAGE, DIRECT OR INDIRECT, ARISING FROM THE SOFTWARE OR ITS USE.
 12. General
 -------------------------------------------------------------------------------
 
-This licence is governed by the laws of the Islamic Republic of Pakistan,
-and the courts of Pakistan of competent jurisdiction have exclusive
-jurisdiction over any dispute about it. If any part of it is unenforceable, the rest still applies. Rights not
-expressly granted are reserved by the Licensor. Failing to enforce a term is
-not a waiver of it.
+This licence is governed by the laws of the Islamic Republic of Pakistan, and
+the courts of Pakistan of competent jurisdiction have exclusive jurisdiction
+over any dispute about it. If any part of it is unenforceable, the rest still
+applies. Rights not expressly granted are reserved by the Licensor. Failing to
+enforce a term is not a waiver of it.
 
 The Licensor may publish later versions of this licence. Each release of the
 Software stays under the licence version it was published with, unless You
 choose a later version.
 
-Permissions, commercial licences and questions: [CONTACT EMAIL].
+Permissions, commercial licences and questions: sahir2947@gmail.com.
