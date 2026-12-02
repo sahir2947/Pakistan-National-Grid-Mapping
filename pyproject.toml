@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,10 @@ name = "pakgrid"
 version = "0.1.0"
 description = "Pakistan National Grid: fixed, numbered ~1 km cells and ~200 m sub-cells with GPS-linked boundaries and centroids"
 readme = "README.md"
+# Pakgrid Org License 1.0 (LICENSE): not an open-source licence. The data notices travel with it.
+license = "LicenseRef-Pakgrid-Org-1.0"
+license-files = ["LICENSE", "pakgrid/data/BOUNDARY_SOURCE.md", "pakgrid/data/PLACES_SOURCE.md"]
+authors = [{ name = "Ali Hassan", email = "sahir2947@gmail.com" }]
 requires-python = ">=3.10"
 dependencies = []
 classifiers = [

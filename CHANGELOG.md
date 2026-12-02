@@ -146,6 +146,10 @@ first release. Pull request numbers are in brackets.
 - Documentation gaps closed: docstrings on every public method, the `ids`
   helpers, the last methods and command-line options in the reference, and the
   package layout. [#33]
+- The licence: *Pakgrid Org License 1.0* in `LICENSE` (licensor Ali Hassan),
+  in the package metadata (`LicenseRef-Pakgrid-Org-1.0`, shipped with the data
+  source notices), and in the README, `CONTRIBUTING.md`, project.md and
+  `gridfeatures.md`. [#42]
 - `docs/integrating.md`: the ordered guide for an app team (written for
   Dukaandaari) taking pakgrid to production. It covers permission rules and
   their test matrix, a deploy check that refuses to start without them,

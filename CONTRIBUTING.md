@@ -13,8 +13,10 @@ Thank you for your interest in pakgrid. This page says what you can do, and how.
 - **Security problems are reported privately**, never in a public issue. See
   [SECURITY.md](SECURITY.md).
 
-The licence, *Pakgrid Org License 1.0*, is being finalised. Until its file is in this
-repository, all rights in pakgrid are reserved by the owner.
+pakgrid is licensed under the *Pakgrid Org License 1.0* ([LICENSE](LICENSE)): free
+for non-commercial use, commercial use by a paid licence, credit required, and the
+grid never changed. By sending a contribution you grant the owner the licence to it
+described in section 9 of that file.
 
 ## Reporting a bug
 
