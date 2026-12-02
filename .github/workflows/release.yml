@@ -1,0 +1,75 @@
+name: Release files
+
+# When the owner publishes a GitHub release, build everything the release
+# carries from the release's own tag, prove the databases are the official ones,
+# and attach the files. Nothing is attached unless every check passes.
+# See docs/releasing.md.
+
+on:
+  release:
+    types: [published]
+  # Re-attach the files to an existing release, for example after a failed run.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, for example v0.1.0"
+        required: true
+
+concurrency:
+  group: release-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  files:
+    name: Build, verify and attach
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: The tag matches the package version
+        run: |
+          version=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::tag $TAG does not match the package version $version (expected v$version)"
+            exit 1
+          fi
+
+      - name: Install
+        run: python -m pip install --upgrade pip build && python -m pip install .
+
+      - name: Pakistan edition
+        run: |
+          python -m pakgrid build -o pakgrid_v1_pakistan.sqlite --pakistan-only
+          python -m pakgrid verify --db pakgrid_v1_pakistan.sqlite
+
+      - name: Full edition
+        run: |
+          python -m pakgrid build -o pakgrid_v1.sqlite
+          python -m pakgrid verify --db pakgrid_v1.sqlite
+
+      - name: Python packages
+        run: python -m build -o dist .
+
+      - name: Checksums
+        run: |
+          cp dist/* .
+          sha256sum pakgrid_v1.sqlite pakgrid_v1_pakistan.sqlite pakgrid-*.whl pakgrid-*.tar.gz > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Attach to the release
+        run: |
+          gh release upload "$TAG" --clobber \
+            pakgrid_v1.sqlite pakgrid_v1_pakistan.sqlite pakgrid-*.whl pakgrid-*.tar.gz SHA256SUMS

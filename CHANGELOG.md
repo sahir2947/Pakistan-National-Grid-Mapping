@@ -33,6 +33,9 @@ checksums. Pull request numbers are in brackets.
 ### Release
 - The release process, from a merged `main` to a published GitHub release with
   verified databases: `docs/releasing.md`. [#43]
+- The **Release files** workflow: publishing a release builds the wheel, the
+  source package and both databases from its tag, requires `pakgrid verify` to
+  match the official checksums, and attaches them with `SHA256SUMS`. [#44]
 
 ### Added
 

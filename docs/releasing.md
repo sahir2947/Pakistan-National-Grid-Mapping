@@ -1,7 +1,8 @@
 # Making a release
 
 How a pakgrid release goes from a merged `main` to a published GitHub release.
-Only the owner publishes releases. `main` is protected: every change, including
+Only the owner publishes releases; a workflow then builds, verifies and
+attaches the files. `main` is protected: every change, including
 the changelog entry for a release, reaches it through a pull request that passes
 the required checks.
 
@@ -32,9 +33,51 @@ On a branch from `main`:
 3. Update the roadmap in `project.md` §15 if the release completes an item.
 4. Open the pull request, let the checks pass, and merge it.
 
-## 2. Build and verify the databases
+## 2. Publish the release
 
-From the merge commit on `main`, on any machine:
+On GitHub, **Releases → Draft a new release**:
+
+- **Tag:** `vX.Y.Z` (for example `v0.1.0`), created on publish, on `main` after
+  the pull request above is merged. It must match the version in
+  `pyproject.toml`, or no files are attached.
+- **Title:** `pakgrid X.Y.Z`
+- **Notes:** the version's section of `CHANGELOG.md`, with a short summary, how
+  to install, the files and the licence.
+
+Press **Publish release**. GitHub creates the tag on the chosen commit.
+
+## 3. The files are built and attached for you
+
+Publishing starts the **Release files** workflow
+(`.github/workflows/release.yml`). From the release's own tag it:
+
+1. checks the tag matches the package version;
+2. builds the Pakistan edition and the full edition, and runs `pakgrid verify`
+   on each: both must pass every check, including **"matches the official …
+   edition"** and the official places checksum;
+3. builds the wheel and the source package;
+4. writes `SHA256SUMS` (the files' bytes, for `sha256sum -c SHA256SUMS`); and
+5. attaches all five files to the release.
+
+It takes a few minutes. If any check fails, nothing is attached: fix the cause
+and run the workflow again from **Actions → Release files → Run workflow**
+with the tag, which replaces any files already attached.
+
+The official checksums in `pakgrid/checksums.py` are over the content, so
+`pakgrid verify` proves a database is the official one whatever SQLite version
+wrote it. The full edition is about 840 MB, well within GitHub's 2 GB limit per
+file.
+
+## 4. After publishing
+
+- check the release page shows every file, and download one database to run
+  `pakgrid verify` on it;
+- keep the previous release's files: apps roll back to them (see
+  `docs/integrating.md`, "Rolling out a new grid database").
+
+## Building the files by hand
+
+The same as the workflow, on any machine:
 
 ```bash
 pip install .
@@ -42,41 +85,6 @@ pakgrid build -o pakgrid_v1_pakistan.sqlite --pakistan-only
 pakgrid verify --db pakgrid_v1_pakistan.sqlite
 pakgrid build -o pakgrid_v1.sqlite
 pakgrid verify --db pakgrid_v1.sqlite
-```
-
-Both `verify` runs must pass every check, including **"matches the official …
-edition"** and the official places checksum. A database that does not match is
-never published. Then build the Python packages and the file checksums:
-
-```bash
 python -m build -o dist .
 sha256sum pakgrid_v1.sqlite pakgrid_v1_pakistan.sqlite dist/* > SHA256SUMS
 ```
-
-`SHA256SUMS` lists the files' bytes, so a download can be checked with
-`sha256sum -c SHA256SUMS`. The official checksums in `pakgrid/checksums.py` are
-over the content, so `pakgrid verify` proves a database is the official one
-whatever SQLite version wrote it.
-
-## 3. Draft the release
-
-Create a **draft** GitHub release:
-
-- **Tag:** `vX.Y.Z` (for example `v0.1.0`), target the merge commit on `main`.
-  The tag is created when the release is published.
-- **Title:** `pakgrid X.Y.Z`
-- **Notes:** the version's section of `CHANGELOG.md`, with a short summary, how
-  to install, and the licence.
-- **Files:** the wheel, the source package, both databases and `SHA256SUMS`.
-  Each file must be under GitHub's 2 GB limit (the full edition is about
-  800 MB).
-
-## 4. Publish
-
-The owner reads the draft, then presses **Publish release**. GitHub creates the
-tag on the chosen commit. Afterwards:
-
-- check the release page shows every file, and download one database to run
-  `pakgrid verify` on it;
-- keep the previous release's files: apps roll back to them (see
-  `docs/integrating.md`, "Rolling out a new grid database").
