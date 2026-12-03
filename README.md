@@ -305,6 +305,11 @@ the package ships `py.typed`).
 changes are by the owner's permission only; see [CONTRIBUTING.md](CONTRIBUTING.md).
 Report security problems privately ([SECURITY.md](SECURITY.md)).
 
+**Download:** each [release](https://github.com/sahir2947/Pakistan-National-Grid-Mapping/releases/latest)
+carries the Python package and both grid databases. How to download them and
+prove they are the official ones, with the exact identities of v0.1.0:
+[docs/downloadguide.md](docs/downloadguide.md).
+
 **Licence:** *Pakgrid Org License 1.0* ([LICENSE](LICENSE)), © 2026 Ali Hassan.
 It is not an open-source licence: free for non-commercial use; commercial use needs
 a paid licence (a 30-day evaluation in testing and staging is allowed); apps must

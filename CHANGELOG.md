@@ -21,6 +21,13 @@ only when that format changes, and each change will be listed here.
 
 ## [Unreleased]
 
+### Added
+- `docs/downloadguide.md`: which release files to download, how to check them
+  against `SHA256SUMS` on Linux, macOS and Windows and with `pakgrid verify`,
+  and the exact identities of v0.1.0 (tag commit, file SHA-256s and the
+  official content checksums) for anyone approving a download. Linked from
+  the README. [#47]
+
 ### Changed
 - *Official checksums* runs on every pull request and always reports a result,
   so its Linux and Windows jobs can be required checks on `main`: a first job
